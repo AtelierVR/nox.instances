@@ -46,23 +46,6 @@ namespace Nox.Instances.Runtime.client {
 			return false;
 		}
 
-		static internal IPage OnGotoAction(IMenu menu, object[] context) {
-			if (!T(context, 0, out string type))
-				return null;
-			switch (type) {
-				case "id_server" when T(context, 1, out uint id0) && T(context, 2, out string ser0):
-					return OnPageByIdentifier(menu, context, new Identifier("i", id0, null, ser0));
-				case "identifier" when T(context, 1, out string id2):
-					return OnPageByIdentifier(menu, context, Identifier.Parse(id2));
-				case "instance" when T(context, 1, out IInstance i0):
-					var w0 = T(context, 2, out IWorld world) ? world : null;
-					var a0 = T(context, 3, out IAssetFile asset) ? asset : null;
-					return OnPageByInstance(menu, context, i0, w0, a0);
-			}
-
-			return null;
-		}
-
 		private static InstancePage OnPageByIdentifier(IMenu menu, object[] context, Identifier identifier) {
 			var page = new InstancePage {
 				MId         = menu.Id,
@@ -117,7 +100,7 @@ namespace Nox.Instances.Runtime.client {
 			_component.UpdateContent(Instance, World, Asset);
 		}
 
-		// Core helpers – contain only the raw async work, no _isLoading guard.
+		// Core helpers â€“ contain only the raw async work, no _isLoading guard.
 		// Called from Refresh (which holds _isRefreshing) or from the guarded
 		// public Fetch* methods below.
 		private async UniTask FetchInstanceCore() {

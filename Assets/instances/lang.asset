@@ -45,6 +45,10 @@ MonoBehaviour:
       value: "Players"
     - key: instance.no_players
       value: "No players found."
+    - key: instance.player.title
+      value: "{0}"
+    - key: instance.player.status
+      value: "{0}"
     - key: instance.session.label
       value: "#{0} - {1}"
     - key: instance.join

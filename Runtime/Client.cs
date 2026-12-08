@@ -1,44 +1,39 @@
-using System.Linq;
+using System;
 using Nox.Instances.Runtime.client;
 using Nox.CCK.Mods.Cores;
-using Nox.CCK.Mods.Events;
 using Nox.CCK.Mods.Initializers;
 using Nox.CCK.Utils;
 using Nox.UI;
+using Nox.UI.Declarative;
 
 namespace Nox.Instances.Runtime {
 	public class Client : IClientModInitializer {
+		private static IClientModCoreAPI _coreAPI;
+
 		internal static IUiAPI UiAPI
-			=> Main.Instance.CoreAPI.ModAPI
+			=> _coreAPI.ModAPI
 				.GetMod("ui")
 				.GetInstance<IUiAPI>();
 
 		public static T GetAsset<T>(ResourceIdentifier path) where T : UnityEngine.Object
-			=> Main.Instance.CoreAPI.AssetAPI.GetAsset<T>(path);
+			=> _coreAPI.AssetAPI.GetAsset<T>(path);
 
-		private EventSubscription _event;
+		private uint[] _documents = Array.Empty<uint>();
 
 		public void OnInitializeClient(IClientModCoreAPI api) {
-			_event = Main.Instance.CoreAPI.EventAPI.Subscribe("menu_goto", OnGoto);
+			_coreAPI = api;
+			var documents = UiAPI?.Documents;
+			if (documents != null)
+				_documents = new[] {
+					documents.Register(new DocumentGenerator(InstanceDocument.Create))
+				};
 		}
 
-	private void OnGoto(EventData context) {
-		if (!context.TryGet(0, out int mid)) return;
-		if (!context.TryGet(1, out string key)) return;
-		var menu = UiAPI?.Get<IMenu>(mid);
-		if (menu == null) return;
-		IPage page = null;
-		if (InstancePage.GetStaticKey() == key)
-			page = InstancePage.OnGotoAction(menu, context.Data[2..]);
-		else if (InstanceCreationPage.GetStaticKey() == key)
-			page = InstanceCreationPage.OnGotoAction(menu, context.Data[2..]);
-		if (page == null) return;
-		Main.Instance.CoreAPI.EventAPI.Emit("menu_display", menu.Id, page);
-	}
-
 		public void OnDisposeClient() {
-			Main.Instance.CoreAPI.EventAPI.Unsubscribe(_event);
-			_event = null;
+			foreach (var document in _documents)
+				UiAPI?.Documents?.Unregister(document);
+			_documents = Array.Empty<uint>();
+			_coreAPI = null;
 		}
 	}
 }
