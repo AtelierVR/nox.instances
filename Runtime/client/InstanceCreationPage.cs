@@ -46,12 +46,6 @@ namespace Nox.Instances.Runtime.client {
 			return false;
 		}
 
-		internal static IPage OnGotoAction(IMenu menu, object[] context) {
-			if (!T(context, 0, out IWorld world)) return null;
-			var asset = T(context, 2, out IAssetFile worldAsset) ? worldAsset : null;
-			return OnPageByWorldForCreation(menu, context, world, asset);
-		}
-
 		/// <summary>
 		/// Context contract (arguments after menu id + page key):
 		/// 0 IWorld world
@@ -140,7 +134,7 @@ namespace Nox.Instances.Runtime.client {
 
 		public void GoToInstance(IInstance instance) {
 			if (instance == null) return;
-			Client.UiAPI?.SendGoto(_mId, InstancePage.GetStaticKey(), "instance", instance, World, Asset);
+			Client.UiAPI?.Navigate(_mId, InstancePage.GetStaticKey(), ("instance", instance), ("world", World), ("asset", Asset));
 		}
 	}
 }

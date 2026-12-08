@@ -26,7 +26,7 @@ namespace Nox.Instances.Runtime.search {
 			);
 
 		public void OnClick(int menuId)
-			=> Client.UiAPI?.SendGoto(menuId, InstancePage.GetStaticKey(), "instance", Reference, World);
+			=> Client.UiAPI?.Navigate(menuId, InstancePage.GetStaticKey(), ("instance", Reference), ("world", World));
 
 		/// <summary>
 		/// The instance title, falling back on the linked world one (an instance can be

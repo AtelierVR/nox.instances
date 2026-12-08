@@ -58,8 +58,8 @@ namespace Nox.Instances.Runtime.client {
 		private void OnClick() {
 			Logger.LogDebug($"{_user} ({reference.Page.World}) clicked");
 			if (_user.Item1 == null)
-				Client.UiAPI?.SendGoto(reference.Page.MId, "users", "identifier", _user.Item2.Identifier);
-			else Client.UiAPI?.SendGoto(reference.Page.MId, "users", "user", _user.Item1);
+				Client.UiAPI?.Navigate(reference.Page.MId, "users", ("identifier", _user.Item2.Identifier));
+			else Client.UiAPI?.Navigate(reference.Page.MId, "users", ("user", _user.Item1));
 		}
 
 		private void UpdateBanner((IUser, IInstancePlayer) user) {
