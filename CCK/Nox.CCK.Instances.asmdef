@@ -4,8 +4,7 @@
   "references": [
     "Nox.CCK",
     "Nox.Instances",
-    "Newtonsoft.Json"
-  ],
+    "Newtonsoft.Json"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
