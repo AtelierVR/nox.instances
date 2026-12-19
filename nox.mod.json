@@ -70,6 +70,10 @@
     {
       "type": "after",
       "id": "search"
+    },
+    {
+      "type": "after",
+      "id": "ui"
     }
   ],
   "entrypoints": {
